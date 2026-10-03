@@ -17,6 +17,8 @@ public class MUTags {
 
         public static final TagKey<Block> NETHER_PORTAL_FRAME = tag(ModpackUtils.MOD_ID, "nether_portal_frame");
         public static final TagKey<Block> CLIMBABLE_BLOCKS = tag(ModpackUtils.MOD_ID,"climbable_blocks");
+        public static final TagKey<Block> IRON_GOLEM_BODY_BLOCKS = tag(ModpackUtils.MOD_ID,"iron_golem_body_blocks");
+        public static final TagKey<Block> IRON_GOLEM_HEAD_BLOCKS = tag(ModpackUtils.MOD_ID,"iron_golem_head_blocks");
         public static final TagKey<Block> BANNED_FROM_COLORING = tag(ModpackUtils.MOD_ID,"banned_from_coloring");
 
         public static TagKey<Block> tag(String modName, String name) {
