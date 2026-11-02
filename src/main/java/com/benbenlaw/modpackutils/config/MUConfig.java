@@ -18,6 +18,11 @@ public class MUConfig {
     public static final ModConfigSpec.ConfigValue<Double> climbableBlockSpeed;
     public static final ModConfigSpec.ConfigValue<String> piglinBarteringItem;
     public static final ModConfigSpec.ConfigValue<String> snifferCooldown;
+    public static final ModConfigSpec.ConfigValue<String> startingDimension;
+    public static final ModConfigSpec.ConfigValue<Boolean> flatDimensions;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> flatDimensionBiomes;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> flatDimensionLayers;
+    public static final ModConfigSpec.ConfigValue<Boolean> flatDimensionFeatures;
 
 
     static {
@@ -67,6 +72,21 @@ public class MUConfig {
 
         snifferCooldown = BUILDER.comment("The cooldown applied after a Sniffy works in ticks, default = 9600")
                 .define("Sniffer Cooldown", "9600");
+
+        startingDimension = BUILDER.comment("Dimension players spawn in on first join and when they have no valid bed or respawn anchor, e.g. minecraft:the_nether. Leave empty to disable, default = empty")
+                .define("Starting Dimension", "");
+
+        flatDimensions = BUILDER.comment("If the overworld is a superflat world, make every other dimension superflat too (uses the same layers), default = false")
+                .define("Flat Dimensions", false);
+
+        flatDimensionBiomes = BUILDER.comment("Biome used for a flat dimension, as dimension=biome in quotes, e.g. \"modpack:preset=minecraft:plains\". The biome must be one the dimension already uses. Dimensions not listed keep their only biome, or use the overworld flat biome")
+                .defineList("Flat Dimension Biomes", java.util.Collections.emptyList(), () -> "", element -> element instanceof String);
+
+        flatDimensionLayers = BUILDER.comment("Layers for a flat dimension, bottom to top, as dimension=block*height,block*height in quotes, e.g. \"modpack:preset=minecraft:bedrock*1,minecraft:stone*60,minecraft:grass_block*1\". Dimensions not listed use the overworld flat layers")
+                .defineList("Flat Dimension Layers", java.util.Collections.emptyList(), () -> "", element -> element instanceof String);
+
+        flatDimensionFeatures = BUILDER.comment("Generate biome features (trees, ores, flowers etc.) in flat dimensions even if the overworld superflat preset has features turned off, default = false")
+                .define("Flat Dimension Features", false);
 
         BUILDER.pop();
 

@@ -8,7 +8,8 @@
     "MobLeashableMixin",
     "PiglinAiMixin",
     "PortalTagForNetherPortalsMixin",
-    "SnifferDiggingMixin"
+    "SnifferDiggingMixin",
+    "WorldDimensionsMixin"
   ],
   "client": [
     "client.HorizonHeightMixin",
