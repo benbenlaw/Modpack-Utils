@@ -23,6 +23,8 @@ public class MUConfig {
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> flatDimensionBiomes;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> flatDimensionLayers;
     public static final ModConfigSpec.ConfigValue<Boolean> flatDimensionFeatures;
+    public static final ModConfigSpec.ConfigValue<Boolean> disableSkeletonHorseTrap;
+
 
 
     static {
@@ -87,6 +89,9 @@ public class MUConfig {
 
         flatDimensionFeatures = BUILDER.comment("Generate biome features (trees, ores, flowers etc.) in flat dimensions even if the overworld superflat preset has features turned off, default = false")
                 .define("Flat Dimension Features", false);
+
+        disableSkeletonHorseTrap = BUILDER.comment("If enabled, skeleton horses will not be able to spawn as traps, default = false")
+                .define("Disable Skeleton Horse Trap", false);
 
         BUILDER.pop();
 
