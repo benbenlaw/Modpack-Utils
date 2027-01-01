@@ -1,6 +1,5 @@
 package com.benbenlaw.modpackutils;
 
-import com.benbenlaw.modpackutils.config.DimensionConfig;
 import com.benbenlaw.modpackutils.config.MUConfig;
 import com.benbenlaw.modpackutils.config.StartupConfig;
 import com.benbenlaw.modpackutils.event.ModpackCrashInformation;
@@ -22,7 +21,6 @@ public class ModpackUtils {
         //Configs
         modContainer.registerConfig(ModConfig.Type.STARTUP, StartupConfig.SPEC, "bbl/modpackutils/startup.toml");
         modContainer.registerConfig(ModConfig.Type.STARTUP, MUConfig.SPEC, "bbl/modpackutils/modpack.toml");
-        modContainer.registerConfig(ModConfig.Type.STARTUP, DimensionConfig.SPEC, "bbl/modpackutils/dimensions.toml");
 
         //Modpack Crash Information
         ModpackCrashInformation.register();

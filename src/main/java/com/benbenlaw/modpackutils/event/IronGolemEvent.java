@@ -2,12 +2,12 @@ package com.benbenlaw.modpackutils.event;
 
 import com.benbenlaw.modpackutils.ModpackUtils;
 import com.benbenlaw.modpackutils.util.MUTags;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -44,7 +44,7 @@ public class IronGolemEvent {
         BlockPattern.BlockPatternMatch match = getPattern().find(level, event.getPos());
         if (match == null) return;
 
-        IronGolem golem = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.TRIGGERED);
+        IronGolem golem = EntityTypes.IRON_GOLEM.create(level, EntitySpawnReason.TRIGGERED);
         if (golem == null) return;
         golem.setPlayerCreated(true);
 

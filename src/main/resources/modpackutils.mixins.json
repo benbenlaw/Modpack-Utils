@@ -4,10 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "EntityLeashableMixin",
-    "FireBlockNetherPortalMixin",
     "MobLeashableMixin",
     "PiglinAiMixin",
-    "PortalTagForNetherPortalsMixin",
     "ServerLevelMixin",
     "SnifferDiggingMixin",
     "WorldDimensionsMixin"
