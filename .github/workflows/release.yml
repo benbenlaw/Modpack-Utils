@@ -113,6 +113,25 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # GitExcludedClass holds a private key so it is not in git, write it from the repository secret
+      - name: Create GitExcludedClass
+        shell: bash
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          if [[ -z "$CURSEFORGE_API_KEY" ]]; then
+            echo "Missing repository secret: CURSEFORGE_API_KEY"
+            exit 1
+          fi
+
+          printf '%s\n' \
+            'package com.benbenlaw.modpackutils.util;' \
+            '' \
+            'public class GitExcludedClass {' \
+            '' \
+            "    public static final String a = \"$CURSEFORGE_API_KEY\";" \
+            '}' > src/main/java/com/benbenlaw/modpackutils/util/GitExcludedClass.java
+
       - name: Build
         run: ./gradlew clean build --console=plain
         env:
